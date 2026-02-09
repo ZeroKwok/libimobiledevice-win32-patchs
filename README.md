@@ -10,24 +10,24 @@
 
 ## 补丁支持状态
 
-Update to 2025-09-25
+Update to 2026-02-04
 
 ```md
 # idevicerestore
-  - eda43ac(2025-09-23 00:07:28)
-  - Fix progress bar for DFU/Recovery image upload
+  - 74e3bd9(2025-11-24 01:29:18)
+  - endianness.h: Default to little endian
 # libimobiledevice
-  - 54f6437(2025-09-08 00:16:19)
-  - Add FUNDING
+  - c4f1118(2025-11-27 15:42:55)
+  - afcclient: Fix text echoing on Windows
 # libimobiledevice-glue
-  - 0779631(2025-09-08 00:14:41)
-  - Add FUNDING
+  - da770a7(2025-11-24 01:29:57)
+  - endianness.h: Default to little endian
 # libirecovery
-  - 23f201d(2025-09-12 11:28:13)
+  - b59ef48(2025-10-17 19:31:32)
   - Update NEWS for release
 # libplist
-  - 91ba426(2025-09-12 12:44:39)
-  - Fix proper use of calloc
+  - b7f09cc(2026-01-29 17:45:01)
+  - xplist: Improve robustness of XML text parsing and value conversion
 # libtatsu
   - 60a39f3(2025-09-22 22:56:37)
   - tss: Update client version and add Ap,Timestamp
