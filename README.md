@@ -38,28 +38,58 @@ Update to 2025-09-25
 
 ## 构建需要
 
-- 安装最新的 vcpkg，并安装以下依赖库
-  - curl
-  - zlib
-  - libusb
-  - readline
-  - openssl
-  - getopt
-  - dirent
-  - pkgconf
+- 安装最新的 vcpkg
 - git bash
 - rsync
-- CMake 3.15 and later
+- CMake 3.20 and later (支持 CMakePresets.json)
 - Visual Studio 2019 and later
 
-## 构建
+## 构建步骤
+
+1. **克隆仓库并应用补丁：**
 
 ```bash
 git clone --recursive https://github.com/ZeroKwok/libimobiledevice-win32-patchs.git
 cd libimobiledevice-win32-patchs
 ./patch.sh # entry y
-mkdir build && cd build
-cmake -G "Visual Studio 16 2019" -A Win32 .. -DCMAKE_TOOLCHAIN_FILE="G:/local/vcpkg/scripts/buildsystems/vcpkg.cmake" -DCMAKE_INSTALL_PREFIX="../installed"
-cmake --build .
-cmake --install .
 ```
+
+1. **安装依赖:**
+
+```bash
+vcpkg install
+```
+
+1. **配置 vcpkg 位置：**
+
+创建 `CMakeUserPresets.json` 文件（不在版本控制中），内容如下：
+
+```json
+{
+    "version": 2,
+    "configurePresets": [
+        {
+            "name": "msvc14.2-x86-user",
+            "inherits": "msvc14.2-x86",
+            "environment": {
+                "VCPKG_ROOT": "你的vcpkg路径"
+            }
+        }
+    ]
+}
+```
+
+1. **使用 CMake Presets 构建：**
+
+```bash
+mkdir build -p
+cmake --preset=msvc14.2-x86-user -B build .
+cmake --build   build --config RelWithDebInfo
+cmake --install build --config RelWithDebInfo 
+```
+
+**说明：**
+
+- `vcpkg.json` 定义了项目依赖，使用 vcpkg 清单模式自动安装依赖
+- `CMakePresets.json` 提供了标准的构建配置
+- `CMakeUserPresets.json` 用于配置本地 vcpkg 路径，不会被提交到版本控制
