@@ -1,3 +1,5 @@
+
+
 # libimobiledevice-win32-patchs
 
 这是一个基于 [libimobiledevice](https://github.com/libimobiledevice) 官方仓库的 win32 补丁集合，允许官方原版代码可以在 CMake & MSVC 环境下通过编译。
@@ -54,13 +56,13 @@ cd libimobiledevice-win32-patchs
 ./patch.sh # entry y
 ```
 
-1. **安装依赖:**
+2. **安装依赖:**
 
 ```bash
 vcpkg install
 ```
 
-1. **配置 vcpkg 位置：**
+3. **配置 vcpkg 位置：**
 
 创建 `CMakeUserPresets.json` 文件（不在版本控制中），内容如下：
 
@@ -79,7 +81,7 @@ vcpkg install
 }
 ```
 
-1. **使用 CMake Presets 构建：**
+4. **使用 CMake Presets 构建：**
 
 ```bash
 mkdir build -p
