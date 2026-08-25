@@ -94,6 +94,10 @@ foreach(PLIST_PKGCONFIG libplist-2.0.pc libplist++-2.0.pc)
 endforeach()
 
 if(LIBPLIST_BUILD_TOOLS)
+    if(WIN32)
+        find_package(unofficial-getopt-win32 REQUIRED)
+    endif()
+
     add_executable(plistutil "tools/plistutil.c")
     target_compile_definitions(plistutil PRIVATE
         -DPACKAGE_VERSION="2.6.0"
@@ -102,11 +106,13 @@ if(LIBPLIST_BUILD_TOOLS)
     )
     if(NOT BUILD_SHARED_LIBS)
         target_compile_definitions(plistutil PRIVATE -DLIBPLIST_STATIC)
-    endif()
+        endif()
     target_link_libraries(plistutil PRIVATE libplist)
+    if(WIN32)
+        target_link_libraries(plistutil PRIVATE unofficial::getopt-win32::getopt Ws2_32)
+    endif()
 
     install(
         TARGETS plistutil
-        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-    )
+        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 endif()

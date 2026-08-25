@@ -1,6 +1,6 @@
-From 52011bf686073f05cd3971de2798949ca0395e84 Mon Sep 17 00:00:00 2001
+From ac3193bd80cf447c3f9108504b18c0df10cde10f Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 4 Feb 2026 10:13:53 +0800
+Date: Tue, 25 Aug 2026 15:48:59 +0800
 Subject: [PATCH] Fix: Inelegant fix for initialization issues on MSVC
 
 ---
@@ -34,5 +34,5 @@ index b107a7c..40ec606 100644
  
  #define SOCKET_ERR(level, msg, ...) \
 -- 
-2.40.1.windows.1
+2.54.0.windows.1
 

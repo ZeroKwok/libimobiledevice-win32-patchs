@@ -1,6 +1,6 @@
-From 12f40b130fd8f5ee79127454dc9be117a59ca9f2 Mon Sep 17 00:00:00 2001
+From 1ab7f462bfafb666106e0058924c787b668846df Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 4 Feb 2026 10:38:07 +0800
+Date: Tue, 25 Aug 2026 15:48:55 +0800
 Subject: [PATCH 2/8] Fix fls.c compilation issues in msvc
 
 ---
@@ -39,5 +39,5 @@ index 8b747a9..8965d57 100644
  		logger(LL_ERROR, "%s: out of memory\n", __func__);
  		return -1;
 -- 
-2.40.1.windows.1
+2.54.0.windows.1
 

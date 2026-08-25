@@ -1,6 +1,6 @@
-From e4dfcd8ce26ff4707989f33400c3c66f8c752898 Mon Sep 17 00:00:00 2001
+From 7601af7a2ee8bc454cb25fce9efe6ffa3decd57e Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 4 Feb 2026 10:39:24 +0800
+Date: Tue, 25 Aug 2026 15:48:56 +0800
 Subject: [PATCH 7/8] Fix ipsw large files bug in win32
 
 ---
@@ -27,5 +27,5 @@ index b22e614..346cca8 100644
  struct ipsw_file_handle {
  	FILE* file;
 -- 
-2.40.1.windows.1
+2.54.0.windows.1
 

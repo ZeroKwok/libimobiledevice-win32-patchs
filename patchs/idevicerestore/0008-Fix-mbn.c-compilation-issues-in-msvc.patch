@@ -1,6 +1,6 @@
-From 156f91c3ea30579af757757708f4161fa3c34982 Mon Sep 17 00:00:00 2001
+From e0c300b85a532f7060fc3637e8144d4c2d19c443 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 4 Feb 2026 10:44:50 +0800
+Date: Tue, 25 Aug 2026 15:48:56 +0800
 Subject: [PATCH 8/8] Fix mbn.c compilation issues in msvc
 
 ---
@@ -38,5 +38,5 @@ index 8d9f7a4..e9546b7 100644
  		logger(LL_ERROR, "%s: data is NULL\n", __func__);
  		return NULL;
 -- 
-2.40.1.windows.1
+2.54.0.windows.1
 

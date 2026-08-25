@@ -1,6 +1,6 @@
-From 482cb39ebd58e96ac7691907fbd8f1417e3a2721 Mon Sep 17 00:00:00 2001
+From d69c01cc709a5088ef1cc99b66547552547ccde6 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 4 Feb 2026 10:38:06 +0800
+Date: Tue, 25 Aug 2026 15:48:54 +0800
 Subject: [PATCH 1/8] Fix ace3.c compilation issues in msvc
 
 ---
@@ -21,5 +21,5 @@ index d51613d..3bd9ee6 100644
  	struct ace3bin_header {
  		uint32_t magic;        // 0xACE00003
 -- 
-2.40.1.windows.1
+2.54.0.windows.1
 

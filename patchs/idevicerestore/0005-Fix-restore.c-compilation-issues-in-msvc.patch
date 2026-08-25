@@ -1,6 +1,6 @@
-From 6330bb6b057f91ec8729f74e039f81afc9894c0a Mon Sep 17 00:00:00 2001
+From d008eaca9cecc0a8b5d7f5a839fe72e215d69b3d Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 4 Feb 2026 10:39:18 +0800
+Date: Tue, 25 Aug 2026 15:48:55 +0800
 Subject: [PATCH 5/8] Fix restore.c compilation issues in msvc
 
 ---
@@ -8,7 +8,7 @@ Subject: [PATCH 5/8] Fix restore.c compilation issues in msvc
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/src/restore.c b/src/restore.c
-index 12f837c..081ee69 100644
+index 877b4a8..cf8e45b 100644
 --- a/src/restore.c
 +++ b/src/restore.c
 @@ -637,9 +637,11 @@ const char* restore_progress_string(unsigned int operation)
@@ -33,5 +33,5 @@ index 12f837c..081ee69 100644
  	void* component_data_tmp = NULL;
  	plist_t parameters = NULL;
 -- 
-2.40.1.windows.1
+2.54.0.windows.1
 

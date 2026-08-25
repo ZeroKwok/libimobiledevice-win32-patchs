@@ -1,6 +1,6 @@
-From 68e644c1d9f5dbc4551d6437b3d23a30de11b5cf Mon Sep 17 00:00:00 2001
+From 84abacac47773d078be8053bdfb77ba6309176c5 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 4 Feb 2026 10:39:20 +0800
+Date: Tue, 25 Aug 2026 15:48:56 +0800
 Subject: [PATCH 6/8] Fix ipsw.c utf-8 filename bug in msvc
 
 ---
@@ -3159,5 +3159,5 @@ index cebfa49..93009dd 100644
 +#endif
 \ No newline at end of file
 -- 
-2.40.1.windows.1
+2.54.0.windows.1
 
