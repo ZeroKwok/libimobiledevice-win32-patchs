@@ -1,5 +1,3 @@
-
-
 # libimobiledevice-win32-patchs
 
 这是一个基于 [libimobiledevice](https://github.com/libimobiledevice) 官方仓库的 win32 补丁集合，允许官方原版代码可以在 CMake & MSVC 环境下通过编译。
@@ -12,24 +10,24 @@
 
 ## 补丁支持状态
 
-Update to 2026-02-04
+Update to 2026-08-26 0950
 
 ```md
 # idevicerestore
-  - 74e3bd9(2025-11-24 01:29:18)
-  - endianness.h: Default to little endian
+  - 540c352(2026-08-23 04:00:31)
+  - restore: Retry reverse proxy setup after device re-enumeration
 # libimobiledevice
-  - c4f1118(2025-11-27 15:42:55)
-  - afcclient: Fix text echoing on Windows
+  - fa0f791(2026-06-10 09:51:55)
+  - tools/afcclient: Start in /Documents when using --documents
 # libimobiledevice-glue
   - da770a7(2025-11-24 01:29:57)
   - endianness.h: Default to little endian
 # libirecovery
-  - b59ef48(2025-10-17 19:31:32)
-  - Update NEWS for release
+  - 95dec3a(2026-08-23 03:26:54)
+  - Add Lightning Video Adapter models
 # libplist
-  - b7f09cc(2026-01-29 17:45:01)
-  - xplist: Improve robustness of XML text parsing and value conversion
+  - 32428ab(2026-05-23 00:52:53)
+  - [github-actions] Updated build workflow
 # libtatsu
   - 60a39f3(2025-09-22 22:56:37)
   - tss: Update client version and add Ap,Timestamp
