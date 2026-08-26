@@ -1,5 +1,6 @@
 bin/
 build/
+installed/
 vcpkg_installed/
 .vs/
 .vscode/
