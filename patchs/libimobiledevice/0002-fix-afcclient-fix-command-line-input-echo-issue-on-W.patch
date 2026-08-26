@@ -1,0 +1,29 @@
+From 1ce99ecaeb1f03396d8581f19ff07f62487200ab Mon Sep 17 00:00:00 2001
+From: zero <zero.kwok@foxmail.com>
+Date: Wed, 26 Aug 2026 19:36:44 +0800
+Subject: [PATCH 2/2] fix(afcclient): fix command line input echo issue on
+ Windows platform
+
+---
+ tools/afcclient.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/tools/afcclient.c b/tools/afcclient.c
+index 9983f02..4f4af44 100644
+--- a/tools/afcclient.c
++++ b/tools/afcclient.c
+@@ -153,6 +153,11 @@ static void get_input(char *buf, int maxlen)
+ 
+ 	while ((c = getch())) {
+ 		if ((c == '\r') || (c == '\n')) {
++#ifdef _WIN32
++			/* _getch() does not echo the newline after a completed command. */
++			fputc('\n', stdout);
++			fflush(stdout);
++#endif
+ 			break;
+ 		}
+ 		if (isprint(c)) {
+-- 
+2.54.0.windows.1
+
