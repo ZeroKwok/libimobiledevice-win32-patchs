@@ -1,6 +1,6 @@
-From 84abacac47773d078be8053bdfb77ba6309176c5 Mon Sep 17 00:00:00 2001
+From ac26ac4c47be93696a3ed8f52184a1653ebe5c6e Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Tue, 25 Aug 2026 15:48:56 +0800
+Date: Wed, 26 Aug 2026 09:51:11 +0800
 Subject: [PATCH 6/8] Fix ipsw.c utf-8 filename bug in msvc
 
 ---

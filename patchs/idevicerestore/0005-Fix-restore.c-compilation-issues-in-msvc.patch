@@ -1,6 +1,6 @@
-From d008eaca9cecc0a8b5d7f5a839fe72e215d69b3d Mon Sep 17 00:00:00 2001
+From 560f29b4bf55263f1f7d1b8eb9bbeffe5ea796cb Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Tue, 25 Aug 2026 15:48:55 +0800
+Date: Wed, 26 Aug 2026 09:51:11 +0800
 Subject: [PATCH 5/8] Fix restore.c compilation issues in msvc
 
 ---

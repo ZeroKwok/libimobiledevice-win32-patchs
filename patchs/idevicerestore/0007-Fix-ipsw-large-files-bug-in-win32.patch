@@ -1,6 +1,6 @@
-From 7601af7a2ee8bc454cb25fce9efe6ffa3decd57e Mon Sep 17 00:00:00 2001
+From 05fc4b806d35e72a80d8375af66a165089859f7e Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Tue, 25 Aug 2026 15:48:56 +0800
+Date: Wed, 26 Aug 2026 09:51:11 +0800
 Subject: [PATCH 7/8] Fix ipsw large files bug in win32
 
 ---

@@ -1,7 +1,7 @@
-From ac3193bd80cf447c3f9108504b18c0df10cde10f Mon Sep 17 00:00:00 2001
+From 79f9015a1549ceba038521227e20b2b678447a91 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Tue, 25 Aug 2026 15:48:59 +0800
-Subject: [PATCH] Fix: Inelegant fix for initialization issues on MSVC
+Date: Wed, 26 Aug 2026 09:51:14 +0800
+Subject: [PATCH 1/2] Fix: Inelegant fix for initialization issues on MSVC
 
 ---
  src/socket.c | 15 +++++++++++++++

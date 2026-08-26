@@ -1,6 +1,6 @@
-From 1ab7f462bfafb666106e0058924c787b668846df Mon Sep 17 00:00:00 2001
+From 5ecdd518b3161dd0d55902a5226367e11c1ccf20 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Tue, 25 Aug 2026 15:48:55 +0800
+Date: Wed, 26 Aug 2026 09:51:10 +0800
 Subject: [PATCH 2/8] Fix fls.c compilation issues in msvc
 
 ---

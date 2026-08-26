@@ -1,8 +1,8 @@
-From 1308ea5d2704f256a51269f0b704250dbb9e19bf Mon Sep 17 00:00:00 2001
+From 6748ec23acb51ffe42992b035d7cfee99db469ab Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Tue, 25 Aug 2026 18:05:34 +0800
-Subject: [PATCH] plistutil: fix missing ssize_t definition when compiling with
- MSVC
+Date: Wed, 26 Aug 2026 09:51:16 +0800
+Subject: [PATCH] plistutil: fix missing ssize_t definition when compiling
+ withMSVC
 
 ---
  tools/plistutil.c | 3 +++

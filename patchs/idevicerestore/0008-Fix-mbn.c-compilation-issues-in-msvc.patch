@@ -1,6 +1,6 @@
-From e0c300b85a532f7060fc3637e8144d4c2d19c443 Mon Sep 17 00:00:00 2001
+From 8693cc3ddd9b7dc93077aa1a4c55c4ec54e0e661 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Tue, 25 Aug 2026 15:48:56 +0800
+Date: Wed, 26 Aug 2026 09:51:12 +0800
 Subject: [PATCH 8/8] Fix mbn.c compilation issues in msvc
 
 ---
