@@ -1,0 +1,38 @@
+diff --git a/src/idevice.c b/src/idevice.c
+--- a/src/idevice.c
++++ b/src/idevice.c
+@@ -805,6 +805,9 @@
+ 			} else {
+ 				int sslerr = SSL_get_error(connection->ssl_data->session, r);
+ 				if (sslerr == SSL_ERROR_WANT_READ) {
++					if (connection->status == IDEVICE_E_TIMEOUT || connection->status == IDEVICE_E_NOT_ENOUGH_DATA) {
++						break;
++					}
+ 					continue;
+ 				} else if (sslerr == SSL_ERROR_ZERO_RETURN) {
+ 					if (connection->status == IDEVICE_E_TIMEOUT) {
+@@ -991,6 +994,12 @@
+ 				debug_info("ERROR: %s returned %d", (timeout == (unsigned int)-1) ? "internal_connection_receive" : "internal_connection_receive_timeout", res);
+ 			}
+ 			connection->status = res;
++#ifdef HAVE_OPENSSL
++			/* Preserve partial TLS records across a transport timeout. */
++			if (pos > 0 && (res == IDEVICE_E_TIMEOUT || res == IDEVICE_E_NOT_ENOUGH_DATA)) {
++				return pos;
++			}
++#endif
+ 			return -1;
+ 		}
+ 		debug_info("read %i bytes", bytes);
+@@ -1083,7 +1092,11 @@
+ 	switch (oper) {
+ 	case (BIO_CB_READ|BIO_CB_RETURN):
+ 		if (argp) {
++			BIO_clear_retry_flags(b);
+ 			bytes = internal_ssl_read(conn, (char *)argp, len);
++			if (bytes < 0 && (conn->status == IDEVICE_E_TIMEOUT || conn->status == IDEVICE_E_NOT_ENOUGH_DATA)) {
++				BIO_set_retry_read(b);
++			}
+ #if OPENSSL_VERSION_NUMBER >= 0x30000000L
+ 			*processed = (size_t)(bytes < 0) ? 0 : bytes;
+ #endif
