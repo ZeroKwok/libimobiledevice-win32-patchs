@@ -4,9 +4,11 @@ project(idevicerestore C)
 include(GNUInstallDirs)
 
 file(GLOB_RECURSE IDEVICERESTORE_SOURCE src/*.c src/*.h)
+list(FILTER IDEVICERESTORE_SOURCE EXCLUDE REGEX "deviceinterfaced\\.(c|h)$")
 list(FILTER IDEVICERESTORE_SOURCE EXCLUDE REGEX "sha(1|512)\\.(c|h)$")
 
 file(GLOB_RECURSE IDEVICERESTORE_INCLUDE src/*.h)
+list(FILTER IDEVICERESTORE_INCLUDE EXCLUDE REGEX "deviceinterfaced\\.h$")
 list(FILTER IDEVICERESTORE_INCLUDE EXCLUDE REGEX "sha(1|512)\\.h$")
 
 set(DEFINITIONS)

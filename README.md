@@ -10,30 +10,30 @@
 
 ## 补丁支持状态
 
-Update to 2026-08-26 0950
+Update to 2026-12-14 1239
 
 ```md
 # idevicerestore
-  - 540c352(2026-08-23 04:00:31)
-  - restore: Retry reverse proxy setup after device re-enumeration
+  - 1e04e19(2026-12-03 09:47:42)
+  - Silence compiler warnings
 # libimobiledevice
-  - fa0f791(2026-06-10 09:51:55)
-  - tools/afcclient: Start in /Documents when using --documents
+  - 0d84d1c(2026-12-08 04:31:50)
+  - afc: Propagate packet send errors to callers
 # libimobiledevice-glue
-  - da770a7(2025-11-24 01:29:57)
-  - endianness.h: Default to little endian
+  - 864943c(2026-11-27 00:15:46)
+  - socket: Initialize Winsock before opening a socket
 # libirecovery
-  - 95dec3a(2026-08-23 03:26:54)
-  - Add Lightning Video Adapter models
+  - d767ca5(2026-11-25 15:26:52)
+  - Windows: Don't use dllimport; only apply dllexport to DLL objects
 # libplist
-  - 32428ab(2026-05-23 00:52:53)
-  - [github-actions] Updated build workflow
+  - 978fe42(2026-12-08 00:58:59)
+  - bplist: include the input size in the parsed node limit
 # libtatsu
-  - 60a39f3(2025-09-22 22:56:37)
-  - tss: Update client version and add Ap,Timestamp
+  - 5d31f58(2026-12-11 04:19:42)
+  - tss: Enable TLS verification by default, add tss_set_ssl_verify()
 # libusbmuxd
-  - 93eb168(2025-09-08 00:15:01)
-  - Add FUNDING
+  - 9e277ff(2026-11-25 17:36:37)
+  - tools: Fix -Wsign-compare warnings from FD_SET on Windows
 ```
 
 ## 构建需要

@@ -10,8 +10,8 @@ file(GLOB_RECURSE LIBUSBMUXD_SOURCE src/*.c)
 
 set(DEFINITIONS)
 
-list(APPEND DEFINITIONS -DPACKAGE_VERSION="2.1")
-list(APPEND DEFINITIONS -DPACKAGE_STRING="2.1.0")
+list(APPEND DEFINITIONS -DPACKAGE_VERSION="2.1.1")
+list(APPEND DEFINITIONS -DPACKAGE_STRING="2.1.1")
 
 if(BUILD_SHARED_LIBS)
     if(WIN32)
@@ -84,7 +84,7 @@ install(
 set(LIBPLIST_VERSION 2.5)
 set(LIMD_GLUE_VERSION 1.2)
 set(PACKAGE_NAME libusbmuxd)
-set(PACKAGE_VERSION 2.1)
+set(PACKAGE_VERSION 2.1.1)
 set(prefix "")
 set(exec_prefix "\${prefix}")
 set(libdir "\${prefix}/lib")
@@ -108,7 +108,7 @@ if(LIBUSBMUXD_BUILD_TOOLS)
     function(add_tool name source)
         add_executable("${name}" "${source}")
         target_compile_definitions("${name}" PRIVATE
-            -DPACKAGE_VERSION="2.0.2"
+            -DPACKAGE_VERSION="2.1.1"
             -DPACKAGE_URL="https://github.com/libimobiledevice/libusbmuxd"
             -DPACKAGE_BUGREPORT="https://github.com/libimobiledevice/libusbmuxd/issues"
         )

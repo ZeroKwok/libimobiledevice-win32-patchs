@@ -13,12 +13,41 @@ include(GNUInstallDirs)
 file(GLOB_RECURSE LIBIRECOVERY_HEADER include/*.h)
 file(GLOB_RECURSE LIBIRECOVERY_SOURCE src/*.c)
 
+find_path(DIRENT_INCLUDE_DIR dirent.h REQUIRED)
+
+# Generate the built-in device table from data/devices.txt.
+set(DEVICES_TXT "${CMAKE_CURRENT_SOURCE_DIR}/data/devices.txt")
+set(DEVICES_C "${CMAKE_CURRENT_BINARY_DIR}/devices.c")
+file(READ "${DEVICES_TXT}" DEVICES_CONTENT)
+string(REPLACE "\r\n" "\n" DEVICES_CONTENT "${DEVICES_CONTENT}")
+string(REPLACE "\r" "\n" DEVICES_CONTENT "${DEVICES_CONTENT}")
+if(NOT DEVICES_CONTENT MATCHES "^#!format[ \t]+1")
+    message(FATAL_ERROR "${DEVICES_TXT} must declare '#!format 1'")
+endif()
+# Escape semicolons so that comment text does not split the list before the
+# comment lines are skipped below.
+string(REPLACE ";" "\\;" DEVICES_CONTENT "${DEVICES_CONTENT}")
+string(REPLACE "\n" ";" DEVICES_LINES "${DEVICES_CONTENT}")
+set(DEVICES_OUT "/* Generated from devices.txt. DO NOT EDIT. */\n#include <stddef.h>\n#include \"libirecovery.h\"\n#include \"devicedb.h\"\n\nstruct irecv_device irecv_devices_builtin[] = {\n")
+foreach(DEVICE_LINE IN LISTS DEVICES_LINES)
+    if(DEVICE_LINE MATCHES "^[ \t]*$" OR DEVICE_LINE MATCHES "^[ \t]*#")
+        continue()
+    endif()
+    if(NOT DEVICE_LINE MATCHES "^[ \t]*([^ \t]+)[ \t]+([^ \t]+)[ \t]+([^ \t]+)[ \t]+([^ \t]+)[ \t]+(.+[^ \t])[ \t]*$")
+        message(FATAL_ERROR "Malformed device database line: ${DEVICE_LINE}")
+    endif()
+    string(APPEND DEVICES_OUT "    { \"${CMAKE_MATCH_1}\", \"${CMAKE_MATCH_2}\", ${CMAKE_MATCH_3}, ${CMAKE_MATCH_4}, \"${CMAKE_MATCH_5}\" },\n")
+endforeach()
+string(APPEND DEVICES_OUT "    { NULL, NULL, -1, -1, NULL }\n};\n")
+file(WRITE "${DEVICES_C}" "${DEVICES_OUT}")
+list(APPEND LIBIRECOVERY_SOURCE "${DEVICES_C}")
+
 set(DEFINITIONS)
-list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.2")
+list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.4.0")
 
 if(LIBIRECOVERY_BUILD_SHARED_LIBS)
     if(WIN32)
-        list(APPEND DEFINITIONS -DIRECV_EXPORT)
+        list(APPEND DEFINITIONS -DDLL_EXPORT)
     endif()
 endif()
 
@@ -40,7 +69,9 @@ add_library(libirecovery SHARED ${LIBIRECOVERY_SOURCE})
 add_library(unofficial::libirecovery::libirecovery ALIAS libirecovery)
 target_include_directories(libirecovery PUBLIC
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/include>"
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/src>"
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/patchs>"
+    "$<BUILD_INTERFACE:${DIRENT_INCLUDE_DIR}>"
     "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
 )
 target_compile_options(libirecovery PRIVATE /FImsvc.h)
@@ -88,9 +119,9 @@ install(
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
 )
 
-set(LIMD_GLUE_VERSION 1.2)
+set(LIMD_GLUE_VERSION 1.3)
 set(PACKAGE_NAME libirecovery)
-set(PACKAGE_VERSION 1.2)
+set(PACKAGE_VERSION 1.4.0)
 set(prefix "")
 set(exec_prefix "\${prefix}")
 set(libdir "\${prefix}/lib")
@@ -109,7 +140,7 @@ install(
 if(LIBIRECOVERY_BUILD_TOOLS)
     add_executable(irecovery "tools/irecovery.c")
     target_compile_definitions(irecovery PRIVATE
-        -DPACKAGE_VERSION="1.1.0"
+        -DPACKAGE_VERSION="1.4.0"
         -DPACKAGE_URL="https://github.com/libimobiledevice/libirecovery"
         -DPACKAGE_BUGREPORT="https://github.com/libimobiledevice/libirecovery/issues"
     )

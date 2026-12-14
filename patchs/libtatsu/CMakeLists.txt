@@ -10,7 +10,7 @@ file(GLOB_RECURSE LIBTATSU_INCLUDE include/libtatsu/*.h)
 set(DEFINITIONS)
 
 list(APPEND DEFINITIONS -DPACKAGE_NAME="libtatsu")
-list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.0.0")
+list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.1.1")
 list(APPEND DEFINITIONS -DPACKAGE_URL="https://github.com/libimobiledevice/libtatsu")
 list(APPEND DEFINITIONS -DPACKAGE_BUGREPORT="https://github.com/libimobiledevice/libtatsu/issues")
 
@@ -84,7 +84,7 @@ install(
 )
 
 set(PACKAGE_NAME libtatsu)
-set(PACKAGE_VERSION 1.0)
+set(PACKAGE_VERSION 1.1.1)
 set(prefix "")
 set(exec_prefix "\${prefix}")
 set(libdir "\${prefix}/lib")

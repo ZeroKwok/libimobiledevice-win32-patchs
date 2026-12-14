@@ -11,7 +11,9 @@ file(GLOB_RECURSE LIBIMOBILEDEVICE_COMMON_SOURCE common/*.c common/*.h)
 set(DEFINITIONS)
 
 list(APPEND DEFINITIONS -DHAVE_OPENSSL)
-list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.3")
+list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.4.0")
+list(APPEND DEFINITIONS -DHAVE_PLIST_UNIX_DATE)
+list(APPEND DEFINITIONS -DHAVE_PLIST_JSON)
 
 if(BUILD_SHARED_LIBS)
     if(WIN32)
@@ -102,11 +104,11 @@ install(
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
 )
 
-set(LIBPLIST_VERSION 2.5)
-set(LIMD_GLUE_VERSION 1.2)
-set(LIBUSBMUXD_VERSION 2.1)
+set(LIBPLIST_VERSION 2.3)
+set(LIMD_GLUE_VERSION 1.3)
+set(LIBUSBMUXD_VERSION 2.0.2)
 set(PACKAGE_NAME libimobiledevice)
-set(PACKAGE_VERSION 1.3)
+set(PACKAGE_VERSION 1.4.0)
 set(prefix "")
 set(exec_prefix "\${prefix}")
 set(libdir "\${prefix}/lib")
@@ -133,10 +135,12 @@ if(LIBIMOBILEDEVICE_BUILD_TOOLS)
             "$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/patchs>")
         target_compile_options("${name}" PRIVATE /FImsvc.h)
         target_compile_definitions("${name}" PRIVATE
-            -DPACKAGE_VERSION="2.0.2"
-            -DPACKAGE_URL="https://github.com/libimobiledevice/libusbmuxd"
-            -DPACKAGE_BUGREPORT="https://github.com/libimobiledevice/libusbmuxd/issues"
+            -DPACKAGE_VERSION="1.4.0"
+            -DPACKAGE_URL="https://github.com/libimobiledevice/libimobiledevice"
+            -DPACKAGE_BUGREPORT="https://github.com/libimobiledevice/libimobiledevice/issues"
             -DHAVE_OPENSSL
+            -DHAVE_PLIST_UNIX_DATE
+            -DHAVE_PLIST_JSON
         )
         target_link_libraries("${name}" PRIVATE 
             libimobiledevice

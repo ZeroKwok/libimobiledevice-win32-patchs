@@ -1,31 +1,25 @@
-From 05fc4b806d35e72a80d8375af66a165089859f7e Mon Sep 17 00:00:00 2001
+From 9afed50b4f39b42e8ef64fe6b26eb88b94536142 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 09:51:11 +0800
+Date: Mon, 14 Dec 2026 12:48:39 +0800
 Subject: [PATCH 7/8] Fix ipsw large files bug in win32
 
 ---
- src/ipsw.h | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ src/ipsw.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/ipsw.h b/src/ipsw.h
-index b22e614..346cca8 100644
+index 2cb720f..5e84d4a 100644
 --- a/src/ipsw.h
 +++ b/src/ipsw.h
-@@ -43,8 +43,13 @@ void ipsw_close(ipsw_archive_t ipsw);
+@@ -49,7 +49,7 @@ typedef struct _stat64 ipsw_stat_t;
+ typedef struct stat ipsw_stat_t;
+ #endif
  
- int ipsw_print_info(const char* ipsw);
- 
-+#ifdef WIN32
-+typedef int (*ipsw_list_cb)(void *ctx, ipsw_archive_t ipsw, const char *name, struct _stat64*stat);
-+typedef int (*ipsw_send_cb)(void *ctx, void *data, uint64_t size, uint64_t done, uint64_t total_size);
-+#else
- typedef int (*ipsw_list_cb)(void *ctx, ipsw_archive_t ipsw, const char *name, struct stat *stat);
--typedef int (*ipsw_send_cb)(void *ctx, const void *data, size_t size, size_t done, size_t total_size);
-+typedef int (*ipsw_send_cb)(void *ctx, void *data, size_t size, size_t done, size_t total_size);
-+#endif
+-typedef int (*ipsw_list_cb)(void *ctx, ipsw_archive_t ipsw, const char *name, struct stat *stat);
++typedef int (*ipsw_list_cb)(void *ctx, ipsw_archive_t ipsw, const char *name, ipsw_stat_t *stat);
+ typedef int (*ipsw_send_cb)(void *ctx, const void *data, size_t size, size_t done, size_t total_size);
  
  struct ipsw_file_handle {
- 	FILE* file;
 -- 
 2.54.0.windows.1
 

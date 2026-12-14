@@ -11,7 +11,7 @@ file(GLOB_RECURSE LIBPLISTPP_SOURCE src/*.cpp)
 
 set(DEFINITIONS)
 
-list(APPEND DEFINITIONS -DPACKAGE_VERSION="2.6.0")
+list(APPEND DEFINITIONS -DPACKAGE_VERSION="2.8.1")
 if(BUILD_SHARED_LIBS)
     if(WIN32)
         list(APPEND DEFINITIONS -DLIBPLIST_EXPORT)
@@ -100,7 +100,7 @@ if(LIBPLIST_BUILD_TOOLS)
 
     add_executable(plistutil "tools/plistutil.c")
     target_compile_definitions(plistutil PRIVATE
-        -DPACKAGE_VERSION="2.6.0"
+        -DPACKAGE_VERSION="2.8.1"
         -DPACKAGE_URL="https://github.com/libimobiledevice/libplist"
         -DPACKAGE_BUGREPORT="https://github.com/libimobiledevice/libplist/issues"
     )

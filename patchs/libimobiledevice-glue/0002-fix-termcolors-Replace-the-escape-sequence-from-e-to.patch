@@ -1,8 +1,8 @@
-From 373a009d3bb1a3310e718be5ec8778f74184d257 Mon Sep 17 00:00:00 2001
+From db3448c5699285307f98a2984f46bb33930d8c08 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 19:33:42 +0800
-Subject: [PATCH 2/2] fix(termcolors): Replace the escape sequence from \e to
- \033
+Date: Mon, 14 Dec 2026 12:36:33 +0800
+Subject: [PATCH 2/2] fix(termcolors): Replace the escape sequence from \e
+ to\033
 
 ---
  include/libimobiledevice-glue/termcolors.h | 90 +++++++++++-----------

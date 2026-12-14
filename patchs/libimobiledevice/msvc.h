@@ -10,6 +10,10 @@
 #endif
 
 #ifdef _MSC_VER
+// MSVC does not predefine the little-endian marker used by endianness.h.
+#ifndef __LITTLE_ENDIAN__
+#define __LITTLE_ENDIAN__ 1
+#endif
 #define strcasecmp _stricmp
 #endif
 

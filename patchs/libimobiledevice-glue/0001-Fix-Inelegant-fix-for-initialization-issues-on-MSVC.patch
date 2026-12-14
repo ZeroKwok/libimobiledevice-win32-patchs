@@ -1,6 +1,6 @@
-From 79f9015a1549ceba038521227e20b2b678447a91 Mon Sep 17 00:00:00 2001
+From c6497003f08e32f6808d108f256c192f2f09d31f Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 09:51:14 +0800
+Date: Mon, 14 Dec 2026 12:36:33 +0800
 Subject: [PATCH 1/2] Fix: Inelegant fix for initialization issues on MSVC
 
 ---
@@ -8,7 +8,7 @@ Subject: [PATCH 1/2] Fix: Inelegant fix for initialization issues on MSVC
  1 file changed, 15 insertions(+)
 
 diff --git a/src/socket.c b/src/socket.c
-index b107a7c..40ec606 100644
+index 0b37e9f..6924a6e 100644
 --- a/src/socket.c
 +++ b/src/socket.c
 @@ -88,6 +88,21 @@

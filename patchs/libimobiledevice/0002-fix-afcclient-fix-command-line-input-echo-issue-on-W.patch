@@ -1,6 +1,6 @@
-From 1ce99ecaeb1f03396d8581f19ff07f62487200ab Mon Sep 17 00:00:00 2001
+From 30e8084a7f8206b6e5df2c12bed6150ff99bbbb2 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 19:36:44 +0800
+Date: Mon, 14 Dec 2026 12:40:17 +0800
 Subject: [PATCH 2/2] fix(afcclient): fix command line input echo issue on
  Windows platform
 

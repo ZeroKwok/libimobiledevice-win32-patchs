@@ -5,7 +5,8 @@ include(GNUInstallDirs)
 
 set(DEFINITIONS)
 
-list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.2")
+list(APPEND DEFINITIONS -DPACKAGE_VERSION="1.3.3")
+list(APPEND DEFINITIONS -DHAVE_PLIST_UNIX_DATE)
 if(BUILD_SHARED_LIBS)
     if(WIN32)
         list(APPEND LIBIMOBILEDEVICEGLUE_SOURCE exports.def)
@@ -71,7 +72,7 @@ install(
 
 set(LIBPLIST_VERSION 2.5)
 set(PACKAGE_NAME libimobiledevice-glue)
-set(PACKAGE_VERSION 1.2)
+set(PACKAGE_VERSION 1.3.3)
 set(prefix "")
 set(exec_prefix "\${prefix}")
 set(libdir "\${prefix}/lib")

@@ -1,6 +1,6 @@
-From 5ecdd518b3161dd0d55902a5226367e11c1ccf20 Mon Sep 17 00:00:00 2001
+From cbd3399f7abec0226ffbfff591d29cbf3f2d6134 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 09:51:10 +0800
+Date: Mon, 14 Dec 2026 12:36:26 +0800
 Subject: [PATCH 2/8] Fix fls.c compilation issues in msvc
 
 ---
@@ -8,7 +8,7 @@ Subject: [PATCH 2/8] Fix fls.c compilation issues in msvc
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/fls.c b/src/fls.c
-index 8b747a9..8965d57 100644
+index abf9bdb..54af82c 100644
 --- a/src/fls.c
 +++ b/src/fls.c
 @@ -40,7 +40,7 @@ static void fls_parse_elements(fls_file* fls)
@@ -20,7 +20,7 @@ index 8b747a9..8965d57 100644
  		uint32_t hdrsize = 0;
  		cur = (fls_element*)p;
  		if ((offset + cur->size) > fls->size) {
-@@ -160,7 +160,7 @@ int fls_update_sig_blob(fls_file* fls, const void* sigdata, size_t siglen)
+@@ -165,7 +165,7 @@ int fls_update_sig_blob(fls_file* fls, const void* sigdata, size_t siglen)
  
  	unsigned int i;
  	uint32_t offset = 0;
@@ -29,7 +29,7 @@ index 8b747a9..8965d57 100644
  	if (!newdata) {
  		logger(LL_ERROR, "%s: out of memory\n", __func__);
  		return -1;
-@@ -258,7 +258,7 @@ int fls_insert_ticket(fls_file* fls, const void* data, size_t size)
+@@ -263,7 +263,7 @@ int fls_insert_ticket(fls_file* fls, const void* data, size_t size)
  	size_t newsize = fls->size + size + padding;
  	unsigned int i;
  	uint32_t offset = 0;

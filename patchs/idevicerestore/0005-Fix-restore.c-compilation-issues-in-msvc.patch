@@ -1,18 +1,18 @@
-From 560f29b4bf55263f1f7d1b8eb9bbeffe5ea796cb Mon Sep 17 00:00:00 2001
+From 9c73fc94a40ff7f6100723eb272319abc44d29b6 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 09:51:11 +0800
+Date: Mon, 14 Dec 2026 12:48:20 +0800
 Subject: [PATCH 5/8] Fix restore.c compilation issues in msvc
 
 ---
- src/restore.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ src/restore.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/src/restore.c b/src/restore.c
-index 877b4a8..cf8e45b 100644
+index cec70ce..84b396d 100644
 --- a/src/restore.c
 +++ b/src/restore.c
-@@ -637,9 +637,11 @@ const char* restore_progress_string(unsigned int operation)
- 	}
+@@ -740,9 +740,11 @@ const char* checkpoint_string(uint16_t checkpoint){
+ #undef CP
  }
  
 +#ifndef WIN32
@@ -23,7 +23,7 @@ index 877b4a8..cf8e45b 100644
  
  #define SERVICE_TYPE_RESTORED 1
  #define SERVICE_TYPE_PLIST 2
-@@ -2746,7 +2748,7 @@ static plist_t restore_get_savage_firmware_data(struct idevicerestore_client_t*
+@@ -2860,7 +2862,7 @@ static plist_t restore_get_savage_firmware_data(struct idevicerestore_client_t*
  {
  	char *comp_name = NULL;
  	char *comp_path = NULL;
@@ -32,6 +32,33 @@ index 877b4a8..cf8e45b 100644
  	size_t component_size = 0;
  	void* component_data_tmp = NULL;
  	plist_t parameters = NULL;
+@@ -4071,7 +4073,7 @@ static void octal(char *p, int width, int v)
+ 	memcpy(p, buf, width);
+ }
+ 
+-static int cpio_send_file(idevice_connection_t connection, const char *name, struct stat *st, void *data)
++static int cpio_send_file(idevice_connection_t connection, const char *name, ipsw_stat_t *st, void *data)
+ {
+ 	struct cpio_odc_header hdr;
+ 
+@@ -4116,7 +4118,7 @@ static int cpio_send_file(idevice_connection_t connection, const char *name, str
+ 	return 0;
+ }
+ 
+-static int restore_bootability_send_one(void *ctx, ipsw_archive_t ipsw, const char *name, struct stat *stat)
++static int restore_bootability_send_one(void *ctx, ipsw_archive_t ipsw, const char *name, ipsw_stat_t *stat)
+ {
+ 	idevice_connection_t connection = (idevice_connection_t)ctx;
+ 	const char *prefix_v1 = "BootabilityBundle/Restore/Bootability/";
+@@ -4198,7 +4200,7 @@ static int restore_send_bootability_bundle_data(struct idevicerestore_client_t*
+ 		return ret;
+ 	}
+ 
+-	struct stat st = {.st_nlink = 1};
++	ipsw_stat_t st = {.st_nlink = 1};
+ 	cpio_send_file(connection, "TRAILER!!!", &st, NULL);
+ 
+ 	idevice_disconnect(connection);
 -- 
 2.54.0.windows.1
 

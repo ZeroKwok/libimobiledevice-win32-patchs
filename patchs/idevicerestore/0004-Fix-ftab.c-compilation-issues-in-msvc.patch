@@ -1,6 +1,6 @@
-From 3164c87a5243986983f1320382fa0beabe4ce489 Mon Sep 17 00:00:00 2001
+From daf337dd85a8727286456daa46dcc2ba24dad92d Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 09:51:11 +0800
+Date: Mon, 14 Dec 2026 12:36:27 +0800
 Subject: [PATCH 4/8] Fix ftab.c compilation issues in msvc
 
 ---

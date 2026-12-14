@@ -1,6 +1,6 @@
-From 8693cc3ddd9b7dc93077aa1a4c55c4ec54e0e661 Mon Sep 17 00:00:00 2001
+From c62c3352c5584960b4c03fa0504f4c21c54ff8a3 Mon Sep 17 00:00:00 2001
 From: zero <zero.kwok@foxmail.com>
-Date: Wed, 26 Aug 2026 09:51:12 +0800
+Date: Mon, 14 Dec 2026 12:36:28 +0800
 Subject: [PATCH 8/8] Fix mbn.c compilation issues in msvc
 
 ---
@@ -8,10 +8,10 @@ Subject: [PATCH 8/8] Fix mbn.c compilation issues in msvc
  1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/src/mbn.c b/src/mbn.c
-index 8d9f7a4..e9546b7 100644
+index 9044366..72963dd 100644
 --- a/src/mbn.c
 +++ b/src/mbn.c
-@@ -187,8 +187,11 @@ static int mbn_is_64bit_elf(const uint8_t* e_ident)
+@@ -188,8 +188,11 @@ static int mbn_is_64bit_elf(const uint8_t* e_ident)
  	return e_ident[EI_CLASS] == ELFCLASS64;
  }
  
@@ -19,12 +19,12 @@ index 8d9f7a4..e9546b7 100644
 +void* mbn_stitch(const void* pdata, size_t data_size, const void* pblob, size_t blob_size)
  {
 +	const char* data = (const char*)pdata;
-+	const char* blob = (const char*)pdata;
++	const char* blob = (const char*)pblob;
 +
  	if (!data) {
  		logger(LL_ERROR, "%s: data is NULL\n", __func__);
  		return NULL;
-@@ -322,8 +325,11 @@ static void mbn_v7_log_header(const mbn_v7_header* header, const char* func, con
+@@ -323,8 +326,11 @@ static void mbn_v7_log_header(const mbn_v7_header* header, const char* func, con
  	);
  }
  
@@ -32,7 +32,7 @@ index 8d9f7a4..e9546b7 100644
 +void* mbn_mav25_stitch(const void* pdata, size_t data_size, const void* pblob, size_t blob_size)
  {
 +	const char* data = (const char*)pdata;
-+	const char* blob = (const char*)pdata;
++	const char* blob = (const char*)pblob;
 +
  	if (!data) {
  		logger(LL_ERROR, "%s: data is NULL\n", __func__);

@@ -17,7 +17,7 @@
 #include <windows.h>
 
 // https://stackoverflow.com/questions/5801813/c-usleep-is-obsolete-workarounds-for-windows-mingw
-void usleep(__int64 usec) { 
+static __inline void usleep(__int64 usec) { 
     HANDLE timer; 
     LARGE_INTEGER ft; 
     ft.QuadPart = -(10*usec); // Convert to 100 nanosecond interval, negative value indicates relative time
